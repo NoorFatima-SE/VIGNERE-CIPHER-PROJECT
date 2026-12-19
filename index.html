@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vigenère Cipher | Information Security</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">VIGENÈRE<span>.</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#encrypt">Encrypt / Decrypt</a>
+        <a href="#how">How It Works</a>
+        <a href="#attacks">Attacks</a>
+        <a href="#security">Countermeasures</a>
+        <a href="#applications">Applications</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tag">INFORMATION SECURITY PROJECT</p>
+        <h1>Vigenère Cipher<br>
+            <span>Encryption System</span>
+        </h1>
+        <p class="description">
+            Explore the working principles of the Vigenère Cipher.
+            Understand encryption, decryption, security limitations
+            and cryptanalysis techniques.
+        </p>
+        <a href="#encrypt" class="btn">Explore Cipher →</a>
+    </div>
+
+    <div class="hero-card">
+        <div class="lock">🔐</div>
+        <h2>Vigenère Cipher</h2>
+        <p>Polyalphabetic Substitution Cipher</p>
+        <div class="line"></div>
+        <div class="cipher-text">HELLO WORLD</div>
+        <div class="arrow">↓ ENCRYPTED ↓</div>
+        <div class="cipher-text result">RIJVS UYVJN</div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+    <h2>Cryptography Concepts</h2>
+    <p>Understand the basic functions of the cipher.</p>
+
+    <div class="feature-container">
+        <div class="feature-box">
+            <h3>01. Encryption</h3>
+            <p>Convert readable messages into ciphertext using a secret key.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>02. Decryption</h3>
+            <p>Recover the original message using the correct secret key.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>03. Cryptanalysis</h3>
+            <p>Study attacks, weaknesses and security limitations.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ENCRYPTION TOOL -->
+
+<section class="tool-section" id="encrypt">
+    <h2>Encryption & Decryption Tool</h2>
+    <p>Enter your message and secret key below.</p>
+
+    <label>Enter Your Message</label>
+    <textarea id="message" placeholder="Write your message here..."></textarea>
+
+    <label>Secret Key</label>
+    <input type="text" id="key" placeholder="Enter your keyword">
+
+    <div class="buttons">
+        <button onclick="encryptMessage()">Encrypt</button>
+        <button onclick="decryptMessage()">Decrypt</button>
+        <button class="clear" onclick="clearFields()">Clear</button>
+    </div>
+
+    <label>Result</label>
+    <textarea id="result" readonly placeholder="Your result will appear here..."></textarea>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="info-section" id="how">
+    <h2>How Vigenère Cipher Works</h2>
+
+    <p>
+        Vigenère Cipher is a polyalphabetic substitution cipher.
+        It uses a secret keyword to encrypt and decrypt messages.
+        Each letter of the message is shifted according to the
+        corresponding letter of the key.
+    </p>
+
+    <h3>Encryption Formula</h3>
+    <p>
+        C = (P + K) mod 26
+    </p>
+    <p>
+        P represents the plaintext letter, K represents the key
+        letter and C represents the ciphertext letter.
+    </p>
+
+    <h3>Decryption Formula</h3>
+    <p>
+        P = (C - K + 26) mod 26
+    </p>
+    <p>
+        This formula recovers the original plaintext.
+    </p>
+
+    <h3>Working Example</h3>
+    <p><strong>Plaintext:</strong> HELLO</p>
+    <p><strong>Secret Key:</strong> KEYKE</p>
+    <p><strong>Ciphertext:</strong> RIJVS</p>
+
+    <h3>Key Repetition</h3>
+    <p>
+        If the key is shorter than the message, it repeats
+        automatically until all message letters are processed.
+        Spaces and punctuation are not encrypted.
+    </p>
+
+    <h3>Basic Algorithm</h3>
+    <p>1. Enter the plaintext message.</p>
+    <p>2. Enter a secret keyword.</p>
+    <p>3. Repeat the key when necessary.</p>
+    <p>4. Convert letters into numbers from 0 to 25.</p>
+    <p>5. Apply the encryption or decryption formula.</p>
+    <p>6. Convert the resulting numbers back into letters.</p>
+</section>
+
+<!-- ATTACKS -->
+
+<section class="info-section" id="attacks">
+    <h2>Attacks and Security Weaknesses</h2>
+
+    <h3>1. Brute Force Attack</h3>
+    <p>
+        An attacker tries different possible keys to recover
+        the original message. Short keys are easier to guess.
+    </p>
+
+    <h3>2. Frequency Analysis</h3>
+    <p>
+        This technique studies how frequently letters appear
+        in ciphertext to identify possible patterns.
+    </p>
+
+    <h3>3. Known-Plaintext Attack</h3>
+    <p>
+        In this attack, an attacker has access to some original
+        plaintext and its corresponding ciphertext.
+        This information may help reveal the secret key.
+    </p>
+
+    <h3>4. Kasiski Examination</h3>
+    <p>
+        This method looks for repeated sequences in ciphertext
+        to estimate the possible length of the secret key.
+    </p>
+</section>
+
+<!-- COUNTERMEASURES -->
+
+<section class="info-section" id="security">
+    <h2>Countermeasures</h2>
+
+    <h3>Use Longer Keys</h3>
+    <p>
+        Longer and less predictable keys make guessing more difficult.
+    </p>
+
+    <h3>Avoid Repeating Patterns</h3>
+    <p>
+        Repeating short keywords creates patterns that can
+        help attackers analyze ciphertext.
+    </p>
+
+    <h3>Use Modern Encryption</h3>
+    <p>
+        Vigenère Cipher is not suitable for protecting sensitive
+        modern information. Modern encryption algorithms such
+        as AES provide much stronger security.
+    </p>
+
+    <h3>Protect Secret Keys</h3>
+    <p>
+        Secret keys should be kept private and should not be
+        shared with unauthorized people.
+    </p>
+</section>
+
+<!-- APPLICATIONS -->
+
+<section class="info-section" id="applications">
+    <h2>Real-Life Applications</h2>
+
+    <h3>Historical Communication</h3>
+    <p>
+        The Vigenère Cipher was historically used to protect
+        written messages and private communication.
+    </p>
+
+    <h3>Cryptography Education</h3>
+    <p>
+        It is used to teach classical encryption and decryption
+        concepts to students.
+    </p>
+
+    <h3>Puzzles and Games</h3>
+    <p>
+        It is used in educational puzzles and code-breaking
+        activities to understand secret messages.
+    </p>
+
+    <h3>Learning Cryptanalysis</h3>
+    <p>
+        It helps students understand substitution ciphers,
+        key patterns and basic cryptanalysis techniques.
+    </p>
+</section>
+
+<footer>
+    <p>Vigenère Cipher | Information Security Project</p>
+    <p>Educational Project</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
